@@ -255,9 +255,10 @@ The `MDTSEL` block (`"MDTS"` magic) holds the persistent selector state:
 | 5      | auto-boot seconds (0 = off)                     |
 | 16..   | one byte per volume: 1 = visible, 0 = hidden    |
 
-### Rebuilding the embedded firmware (developers)
+### Rebuilding the embedded selector blobs (developers)
 
-The `boot1` and `browser` programs are embedded in `mdttool` as base64 (the
+The `boot1` and `browser` programs (the on-CF boot selector — *not* the card's
+firmware, which is unchanged) are embedded in `mdttool` as base64 (the
 `BOOTSEL BLOBS` block).  After rebuilding the 6502 sources, refresh them with:
 
 ```
